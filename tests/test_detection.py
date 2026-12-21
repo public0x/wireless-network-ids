@@ -1,5 +1,6 @@
 import queue
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from scapy.all import Dot11, Dot11Beacon, Dot11Deauth, Dot11Elt, RadioTap
@@ -59,6 +60,23 @@ class DetectionTests(unittest.TestCase):
         alerts = self.queued_alerts()
         self.assertEqual(len(alerts), 1)
         self.assertIn("Deauthentication frame observed", alerts[0][1])
+
+    def test_interface_discovery_uses_scapy_interfaces_without_undefined_fallback(self):
+        fake_conf = SimpleNamespace(ifaces={
+            "wlan0": SimpleNamespace(name="wlan0", flags=0),
+            "wlan0mon": SimpleNamespace(name="wlan0mon", flags=0),
+            "eth0": SimpleNamespace(name="eth0", flags=0),
+        })
+        with patch("wnids.conf", fake_conf):
+            self.assertEqual(
+                wnids.get_available_interfaces(),
+                ["wlan0", "wlan0mon"],
+            )
+
+    def test_empty_interface_list_returns_empty_list(self):
+        fake_conf = SimpleNamespace(ifaces={})
+        with patch("wnids.conf", fake_conf):
+            self.assertEqual(wnids.get_available_interfaces(), [])
 
     def test_monitor_mode_check_uses_argument_list_without_shell(self):
         completed = type("Completed", (), {
