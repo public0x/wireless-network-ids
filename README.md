@@ -1,6 +1,6 @@
 # 📡 Wireless Network Intrusion Detection System (WNIDS)
 
-A **real-time Wireless Intrusion Detection System** built in Python using **Scapy** and **Tkinter** to detect:
+A **passive 802.11 wireless monitoring prototype** built in Python using **Scapy** and **Tkinter** to flag:
 - **Deauthentication attacks**
 - **Rogue Access Points (Evil Twin attacks)**
 
@@ -10,9 +10,9 @@ This project was developed as part of the **COS 0642 Wireless Network Security**
 
 ## 🚀 Features
 - Real-time packet sniffing for IEEE 802.11 management frames.
-- **Deauthentication Attack Detection** (⚠️ red alerts).
-- **Rogue AP Detection** via SSID/BSSID mismatch (❗ orange alerts).
-- **Unknown AP Detection** (❓ purple alerts).
+- **Deauthentication frame detection** (⚠️ red alerts; an alert is an indicator, not proof of an attack).
+- **Possible rogue AP detection** via a trusted SSID/BSSID mismatch (❗ orange alerts).
+- **Unknown AP detection** for beacon SSIDs not in the trusted list (❓ purple alerts).
 - Add and manage **trusted access points** via GUI.
 - Color-coded live alerts with timestamps.
 - One-click **Start/Stop monitoring** and **Clear alerts**.
@@ -39,7 +39,7 @@ cd wireless-network-ids
 ```bash
 sudo apt update
 sudo apt install python3-pip
-pip3 install scapy
+python3 -m pip install -r requirements.txt
 ```
 ---
 
@@ -52,13 +52,13 @@ Example output might create *wlan0mon*.
 
 - Run the IDS:
 ```bash
-sudo python3 wnids.py
+sudo -E python3 wnids.py
 ```
 Select your interface (e.g., wlan0mon) in the GUI and click Start Monitoring.
 
 ---
 
-## 🧪 Testing the IDS
+## ⚠️ Scope and limitations\n\nThis is an educational monitoring prototype, not a certified IDS. It observes wireless management frames available to the selected adapter and may produce false positives or miss activity due to adapter, driver, channel, and capture limitations. A deauthentication frame alone does not establish malicious intent. Only monitor networks and radio environments you own or have explicit permission to assess.\n\n## 🧪 Testing the IDS
 - Simulating a Deauthentication Attack
 ```bash
 sudo aireplay-ng --deauth 10 -a <BSSID> wlan0mon
