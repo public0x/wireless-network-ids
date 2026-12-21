@@ -28,15 +28,16 @@ stop_sniffing_event = threading.Event()
 def get_available_interfaces():
     """Return wireless/monitor interfaces known to Scapy."""
     try:
-        interfaces = [
-            iface.name for iface in conf.ifaces.values()
-            if getattr(iface, "flags", 0) & 0x10000
-        ]
-        if not interfaces:
-            interfaces = [
-                iface.name for iface in Ifaces().values()
-                if "wlan" in iface.name.lower() or "mon" in iface.name.lower()
-            ]
+        interfaces = []
+        for iface in conf.ifaces.values():
+            name = getattr(iface, "name", "")
+            lowered = name.lower()
+            if name and (
+                lowered.startswith(("wlan", "wlp", "wlx"))
+                or "mon" in lowered
+                or getattr(iface, "flags", 0) & 0x10000
+            ):
+                interfaces.append(name)
         return sorted(set(interfaces))
     except Exception as exc:
         messagebox.showerror("Interface Error", f"Could not retrieve interfaces: {exc}")
