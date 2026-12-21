@@ -87,7 +87,7 @@ airbase-ng -e "YourSSID" -c 6 wlan0mon
 
 ## 📜 Licensing status
 
-An MIT licence has been discussed among contributors, but this repository does not currently contain a LICENSE file. Before publishing a licence, confirm that all copyright holders and any relevant institution have authorised the project to be released under those terms. Until a licence is added by the rights holders, do not assume permission to reuse, modify, or redistribute this code.
+This project is released under the MIT License. See the [LICENSE](LICENSE) file for the full licence terms.
 
 ## 👨‍💻 Authors
 
