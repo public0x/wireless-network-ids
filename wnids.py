@@ -11,7 +11,7 @@ import time
 import tkinter as tk
 from tkinter import messagebox, scrolledtext, ttk
 
-from scapy.all import Dot11, Dot11Beacon, Dot11Deauth, Dot11Elt, Ifaces, sniff
+from scapy.all import Dot11, Dot11Beacon, Dot11Deauth, Dot11Elt, conf, sniff
 
 
 alerts = []
@@ -29,7 +29,7 @@ def get_available_interfaces():
     """Return wireless/monitor interfaces known to Scapy."""
     try:
         interfaces = [
-            iface.name for iface in Ifaces().values()
+            iface.name for iface in conf.ifaces.values()
             if getattr(iface, "flags", 0) & 0x10000
         ]
         if not interfaces:
