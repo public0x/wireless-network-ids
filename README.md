@@ -58,7 +58,13 @@ Select your interface (e.g., wlan0mon) in the GUI and click Start Monitoring.
 
 ---
 
-## ⚠️ Scope and limitations\n\nThis is an educational monitoring prototype, not a certified IDS. It observes wireless management frames available to the selected adapter and may produce false positives or miss activity due to adapter, driver, channel, and capture limitations. A deauthentication frame alone does not establish malicious intent. Only monitor networks and radio environments you own or have explicit permission to assess.\n\n## 🧪 Testing the IDS
+## ⚠️ Scope and limitations
+
+This is an educational monitoring prototype, not a certified IDS. It observes wireless management frames available to the selected adapter and may produce false positives or miss activity due to adapter, driver, channel, and capture limitations. A deauthentication frame alone does not establish malicious intent.
+
+Only monitor networks and radio environments you own or have explicit permission to assess.
+
+## 🧪 Testing the IDS
 - Simulating a Deauthentication Attack
 ```bash
 sudo aireplay-ng --deauth 10 -a <BSSID> wlan0mon
@@ -79,8 +85,10 @@ airbase-ng -e "YourSSID" -c 6 wlan0mon
 	
 ---
 
-📜 License
-This project is licensed under the MIT License — you can use and modify it freely.
+## 📜 Licensing status
 
-👨‍💻 Authors
+An MIT licence has been discussed among contributors, but this repository does not currently contain a LICENSE file. Before publishing a licence, confirm that all copyright holders and any relevant institution have authorised the project to be released under those terms. Until a licence is added by the rights holders, do not assume permission to reuse, modify, or redistribute this code.
+
+## 👨‍💻 Authors
+
 Public0x
